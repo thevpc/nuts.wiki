@@ -1,7 +1,7 @@
 Welcome to the nuts wiki!
 
 
-1. [Features](Features)
+1. [Presentation](Presentation)
 2. [Installation](Installation)
 3. [Getting Started](Getting-Started)
 4. [Running Nuts](Running-Nuts)
