@@ -15,7 +15,7 @@ java -jar nuts-0.5.0.jar --version
 Now we would recommend that you create companion scripts so that _nuts_ is ways more simple to use : 
 
 ```bash
-java -jar nuts-0.5.0.jar -f ndi install nuts nsh ndi
+java -jar nuts-0.5.0.jar ndi install -f nuts nsh ndi
 ```
 Actually this will create three scrips under $HOME/bin to enable using a one word command
 to run `nuts` (the tool), `nsh` (Nuts Shell : the companion bash like interpreter implementation) and `ndi`
