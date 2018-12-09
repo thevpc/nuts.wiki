@@ -7,15 +7,15 @@ if you are on a linux/unix console system you can issue this command (assuming w
 wget https://github.com/thevpc/vpc-public-maven/raw/master/net/vpc/app/nuts/nuts/0.5.0/nuts-0.5.0.jar
 ```
 ### Check nuts installation
-You have the `nuts.jar` (or any `nuts-0-5-0.jar` file version) ? _nuts_ is already **installed**! just check if it is well running by displaying _nuts_ version. (we will assume that jar file is named `nuts.jar`)
+You have the `nuts-0-5-0.jar` (or any `nuts-xyz.jar` file version) ? **nuts** is already **installed**! as far as you have a valid Java JRE 8 (or later) version. Just check if it is well running by displaying _nuts_ version.
 ```bash
-java -jar nuts.jar --version
+java -jar nuts-0-5-0.jar --version
 ```
 
 Now we would recommend that you create companion scripts so that _nuts_ is ways more simple to use : 
 
 ```bash
-java -jar nuts.jar ndi install nuts nsh ndi
+java -jar nuts-0-5-0.jar -f ndi install nuts nsh ndi
 ```
 Actually this will create three scrips under $HOME/bin to enable using a one word command
 to run `nuts` (the tool), `nsh` (Nuts Shell : the companion bash like interpreter implementation) and `ndi`
