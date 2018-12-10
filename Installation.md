@@ -17,7 +17,7 @@ Now we would recommend that you create companion scripts so that _nuts_ is ways 
 ```bash
 java -jar nuts-0.5.0.jar ndi install -f nuts nsh ndi
 ```
-Actually this will create three scrips under $HOME/bin to enable using a one word command
+Actually this will create three scripts under $HOME/bin to enable using a one word command
 to run `nuts` (the tool), `nsh` (Nuts Shell : the companion bash like interpreter implementation) and `ndi`
 (Nuts Desktop Integration : a tool to create companion script files)
 
