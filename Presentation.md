@@ -3,7 +3,7 @@
    / | / /_  __/ /______    
   /  |/ / / / / __/ ___/   
  / /|  / /_/ / /_(__  )    
-/_/ |_/\__,_/\__/____/   version 0.5.0.0
+/_/ |_/\__,_/\__/____/   version 0.5.x
 </pre>
 
 **nuts** stands for _Network Updatable Things Services_ tool. It is a simple tool  for managing remote,
