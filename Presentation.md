@@ -6,28 +6,20 @@
 /_/ |_/\__,_/\__/____/   version 0.5.x
 </pre>
 
-**nuts** stands for _Network Updatable Things Services_ tool. It is a simple tool  for managing remote,
-packages, installing these  packages to the current machine and executing such  packages on need.
-Each managed package  is also called a **nuts** which  is a _Network Updatable Thing Service_ .
-**nuts** packages are  stored  into repositories. A  repository  may be local for  storing local **nuts**
-or remote for accessing  remote packages (good examples  are  remote maven  repositories). It may
-also be a proxy repository so that remote packages are fetched and cached locally to save network
+nuts stands for **Network Updatable Things Services** tool. It is a simple tool  for managing remote
+artifacts, installing these  artifacts to the current machine and executing such  artifacts on need.
+Each managed package  is also called a **nuts** which  is a **Network Updatable Thing Service** .
+Nuts artifacts are  stored  into repositories. A  **repository**  may be local for  storing local Nuts
+or remote for accessing  remote artifacts (good examples  are  remote maven  repositories). It may
+also be a proxy repository so that remote artifacts are fetched and cached locally to save network
 resources.
-One manages a set of repositories called a  workspace. Managed **nuts**  (packages)  have descriptors
+One manages a set of repositories called a  workspace. Managed **nuts**  (artifacts)  have descriptors
 that depicts dependencies between them. This dependency is seamlessly handled by  **nuts**  (tool) to
 resolve and download on-need dependencies over the wire.
 
-**nuts** is a swiss army knife tool as it acts like (and supports) maven build tool to have an abstract
-view of the the  packages dependency, like  zypper/apt-get/pip/npm  package manager tools  to
-install and uninstall packages allowing multiple versions of the very same package to  be installed,
-and like git/svn source version tools to support package (re)-building and deploying.
-
-**nuts** works either as standalone application or as java library to enable dynamic and dependency
-aware class loading and brings a rich toolset to provide a versatile portable command line tools such
-as nsh (a bash like shell), tomcat, derby ... wrapper tools to make it easier providing
-development , test and deployment reproducible environments.
-With container concepts in mind, **nuts** is the perfect java application tool for Docker, CoreOs
-and other container managers.
+**nuts** is a swiss army knife tool as it acts like (and supports) **maven** build tool to have an abstract
+view of the the  artifacts dependency and like  **npm**, **pip** or **zypper/apt-get**  package manager tools  
+to  install and uninstall artifacts allowing multiple versions of the very same artifact to  be installed.
 
 ## COMMON VERBS:
 
