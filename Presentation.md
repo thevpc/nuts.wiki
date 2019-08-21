@@ -23,8 +23,8 @@ to  install and uninstall artifacts allowing multiple versions of the very same 
 
 ## COMMON VERBS:
 
-* `deploy`, `undeploy`  : to handle packages (package installers) on the local repositories
-* `install`,`uninstall` : to install/uninstall a package (using its fetched/deployed installer)
-* `checkout`,`commit`   : create new versions of the packages
-* `fetch`,`push`        : download, upload to remote repositories
-* `find`              : searches for existing/installable packages
++ deploy,undeploy   : manage artifacts (package installers) on the local repositories
++ install,uninstall : install/uninstall a package (using its fetched/deployed installer)
++ update            : update a package (using its fetched/deployed installer)
++ fetch,push        : download from, upload to remote repositories
++ search            : search for existing/installable artifacts
