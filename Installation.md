@@ -6,7 +6,7 @@ Nuts 0.5.7 version can be downloaded directly from maven repository or by follow
         ```
         wget https://github.com/thevpc/vpc-public-maven/raw/master/net/vpc/app/nuts/nuts/0.5.7/nuts-0.5.7.jar
         ```
-    + or using **curl**
+    + or **curl**
         ```
         curl https://github.com/thevpc/vpc-public-maven/raw/master/net/vpc/app/nuts/nuts/0.5.7/nuts-0.5.7.jar > nuts-0.5.7.jar 
         ```
@@ -21,21 +21,10 @@ java -jar nuts-0.5.7.jar --version
 ```
 When running nuts for the first time, you will be asked for confirmation to install extra companion tools such as ndi and nadmin. It is recommended to accept as shown in the following. You will need to restart console/terminal for nuts command to become available in your PATH.
 
-```bash
-# java -jar nuts-0.5.7.jar
-Would you like to install recommended companion tools (default is y, accepts y, n) ? : y
-    _   __      __       
-   / | / /_  __/ /______   Network Updatable Things Services
-  /  |/ / / / / __/ ___/   The Open Source Package Manager for Java (TM)
- / /|  / /_/ / /_(__  )    and other Things ... by vpc
-/_/ |_/\__,_/\__/____/     http://github.com/thevpc/nuts
-    version 0.5.7.0
+Yous should then see some log like the following :
 
-SYNOPSIS:
-nuts [Nuts Options]... <command> <args> ...
+![install-log-example](https://github.com/thevpc/nuts/blob/master/docs/install-log-example.png)
 
-For Help, type nuts help
-```
 Lastly, we should check for nuts available updates :
 ```bash
 nuts update
