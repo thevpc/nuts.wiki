@@ -23,8 +23,10 @@ to  install and uninstall artifacts allowing multiple versions of the very same 
 
 ## COMMON VERBS:
 
-+ deploy,undeploy   : manage artifacts (package installers) on the local repositories
-+ install,uninstall : install/uninstall a package (using its fetched/deployed installer)
-+ update            : update a package (using its fetched/deployed installer)
-+ fetch,push        : download from, upload to remote repositories
-+ search            : search for existing/installable artifacts
++ exec               : execute an artifact or a command
++ install, uninstall : install/uninstall an artifact (using its fetched/deployed installer)
++ deploy, undeploy   : manage artifacts (artifact installers) on the local repositories
++ update             : update an artifact (using its fetched/deployed installer)
++ fetch, push        : download from, upload to remote repositories
++ search             : search for existing/installable artifacts
++ welcome            : a command that does nothing but bootstrapping nuts and showing a welcome message.
