@@ -1,8 +1,9 @@
 # Nuts Commands
-Nuts supports multiple types of commands :  internal commands, alias commands and system commands
+Nuts supports multiple types of commands (internal , external and system commands), multiple types of execution (embedded, spawn, and system execution) and multiple modes of execution (effective, dry).
 
-## 1. Internal Commands
-### 1.1 welcome command
+## 1. Command Types
+## 1.1 Internal Commands
+### 1.1.1 welcome command
 This command does absolutely nothing but showing this message
 ```
     _   __      __       
@@ -18,7 +19,7 @@ nuts [<options>]... <command> <args> ...
 
 For Help, type nuts help
 ```
-### 1.2 help command
+#### 1.1.2 help command
 This command, as you should have guessed, show. help manual of your favorite command or of nuts it self.
 ```
 me@linux:~> nuts help version
@@ -37,7 +38,7 @@ So the latter command is equivalent to
 ```
 me@linux:~> nuts version --help
 ```
-### 1.3 version command
+#### 1.1.3 version command
 This command will show nuts version. It is helpful to note that nuts has a couple of components : api and impl.
 api is the nuts bootstrap jar (actually nuts-*.jar, <300Ko of size) that contains only the minimum code to use nuts and to download the full implementation (1.5Mo of size) : impl component. Usually, the implementation version starts with the api version but this should be no rule.
 ```
@@ -46,7 +47,7 @@ me@linux:~> nuts version
 ```
 Here the version command show api version (0.5.7) and the impl version (0.5.7.0)
 
-### 1.4 info command
+#### 1.1.4 info command
 info command is a more verbose command than version. It shows a lot of other nuts properties that describe the booted workspace, such as the workspace name, the store locations (artifacts, caches, ....)
 ```
 me@linux:~> nuts info
@@ -104,7 +105,7 @@ creation-within          = 320ms
 repositories-count       = 5
 ```
 
-### 1.5 license command
+#### 1.1.5 license command
 License command show license of nuts and exits. nuts adopts GNU General Public License v3 which is quite permissive.
 ```
 me@linux:~> nuts license
@@ -132,15 +133,79 @@ me@linux:~> nuts license
  (at your option) any later version.
 ```
 
-### exec and which commands
+#### 1.1.6 exec and which commands
+exec runs another command and which command does a dry run of it.
+When one runs
+```
+nuts netbeans-command
+```
+It is actually equivalent to
+```
+nuts exec netbeans-command
+```
+What is helpful with exec is that it permits passing extra parameters to application executors. In nuts, an application executor is an artifact that can be used to run other artifacts. For instance nsh with is a nuts companion is an executor for all "*.nsh" artifacts (yest script files are artifacts too). Some executors are specially handled such as "java" executor that is used to run all jar and basically all java based artifacts. Java executor for instance supports all java vm option arguments
+```
+me@linux:~> nuts exec -Xmx1G netbeans-launcher
+```
+Here we pass -Xmx1G option argument to java executor because netbeans-launcher will be resolved as a java based artifact.
+For the other hand, which does not really execute the command, it just resolves the command execution
+```
+me@linux:~> nuts which version ls
+version : internal command 
+ls : nuts alias (owner maven-local://net.vpc.app.nuts.toolbox:nsh#0.5.7.0 ) : maven-local://net.vpc.app.nuts.toolbox:nsh#0.5.7.0 -c ls
+```
+Here which returns that version is an internal command while ls is an alias to an artifact based command (nsh -c ls) 
+
 ### install and uninstall commands
 ### search and fetch command
 ### update and check-updates commands
 ### deploy and push commands
 
-## Alias Commands
-## Execution types
-### spawn
-### embedded
-### syscall
+#### 1.2 External Commands
+External commands are commands that will invoke another artifact. for instance
+```
+nuts netbeans-command
+```
+is running an external command which is net.vpc.app:netbeans-launcher#1.2.1 artifact.
+
+#### 1.2 External Files & URLs
+You can run any jar file using nuts as far as it fulfills two points : the files must contain a supported descriptor (if it is compiled with maven, it already has the supported descriptor) and the file should be typed as a path (it must contain a '/' or '\' separator)
+
+```
+nuts ./netbeans-launcher-1.2.1.jar
+```
+You can even run a remove file using its url format :
+
+```
+nuts nuts https://github.com/thevpc/vpc-public-maven/raw/master/net/vpc/app/netbeans-launcher/1.2.1/netbeans-launcher-1.2.1.jar
+```
+
+## 2. Execution types
+### 2.1 spawn
+This is the default execution type where any external command will spawn a new process to execute within.
+Internal commands are not affected by this mode and are executed, always, in the current vm process (with embedded type).
+```
+me@linux:~> nuts --spawn ls
+```
+### 2.2 embedded
+In this type the command will try not to spawn a new process but load in the current vm the commmand to run (as far as it is a java command)
+```
+me@linux:~> nuts --embedded ls
+```
+### 2.3 syscall
+In this type, the command execution is delegated to the underlying operating system end hence will also swan a new process.
+```
+me@linux:~> nuts --syscall ls
+```
+
+## 3 Execution modes
+### 3.1 effective execution
+This is the default execution mode where the command is really and effectively ran.
+### 3.2 dry execution
+In this mode, the command will be ran in dry mode with no side effects which implies a "simulation" of the execution.
+```
+me@linux:~> nuts --dry version
+[dry] internal version 
+```
+
 
