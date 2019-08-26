@@ -1,5 +1,5 @@
 # Nuts Commands
-Nuts supports multiple types of commands (internal , external and system commands), multiple types of execution (embedded, spawn, and system execution) and multiple modes of execution (effective, dry).
+Nuts supports multiple types of commands (internal , external), multiple types of execution (embedded, spawn, and system execution) and multiple modes of execution (effective, dry).
 
 ## 1. Command Types
 ## 1.1 Internal Commands
