@@ -166,18 +166,19 @@ External commands are commands that will invoke another artifact. for instance
 ```
 nuts netbeans-command
 ```
-is running an external command which is net.vpc.app:netbeans-launcher#1.2.1 artifact.
+is running an external command which is net.vpc.app:netbeans-launcher#1.2.2 artifact.
 
 #### 1.2 External Files & URLs
 You can run any jar file using nuts as far as it fulfills two points : the files must contain a supported descriptor (if it is compiled with maven, it already has the supported descriptor) and the file should be typed as a path (it must contain a '/' or '\' separator)
 
 ```
-nuts ./netbeans-launcher-1.2.1.jar
+wget -N https://github.com/thevpc/vpc-public-maven/raw/master/net/vpc/app/netbeans-launcher/1.2.2/netbeans-launcher-1.2.2.jar
+nuts ./netbeans-launcher-1.2.2.jar
 ```
 You can even run a remove file using its url format :
 
 ```
-nuts nuts https://github.com/thevpc/vpc-public-maven/raw/master/net/vpc/app/netbeans-launcher/1.2.1/netbeans-launcher-1.2.1.jar
+nuts nuts https://github.com/thevpc/vpc-public-maven/raw/master/net/vpc/app/netbeans-launcher/1.2.2/netbeans-launcher-1.2.2.jar
 ```
 
 ## 2. Execution types
