@@ -12,7 +12,7 @@ Nuts long ids are a string representation of a unique identifier of the artifact
 for instance, to install __netbeans-launcher__ (which is a simple UI helping launch of multiple instances of netbeans), you can issue
 
 ```bash
-  nuts net.vpc.app:netbeans-launcher#1.2.1
+  nuts net.vpc.app:netbeans-launcher#1.2.2
 ```
 You do agree that this can be of some cumbersome to type. So you can simplify it to :
 ```bash
@@ -38,14 +38,14 @@ But as we have tried to run the application first, it has bean installed for us 
 One of the key features of nuts is the ability to install multiple versions of the same application.
 We can for instance type :
 ```bash
-  nuts install netbeans-launcher#1.2.1
+  nuts install netbeans-launcher#1.2.2
   # then
   nuts install netbeans-launcher#1.2.0
 ```
 Now we have two versions installed, the last one always is considered default one.
 you can run either, using it's version
 ```bash
-  nuts netbeans-launcher#1.2.1 &
+  nuts netbeans-launcher#1.2.2 &
   # or
   nuts netbeans-launcher#1.2.0 &
 ```
@@ -54,7 +54,7 @@ In our example, when we type
 ```
   nuts netbeans-launcher &
 ```
-the 1.2.0 version will be invoked because the artifact is already installed and the default version points to the last one installed. So if you want to switch back to version 1.2.1 you just have to re-install it. Don't worry, no file will be downloaded again, nuts will detect that the version is not marked as default and will switch it to.
+the 1.2.0 version will be invoked because the artifact is already installed and the default version points to the last one installed. So if you want to switch back to version 1.2.2 you just have to re-install it. Don't worry, no file will be downloaded again, nuts will detect that the version is not marked as default and will switch it to.
 
 ### Searching artifacts
 Now lets take a look at installed artifacts. We will type :
@@ -69,7 +69,7 @@ you will see some thing like
 
 ```
 I-X 2019-08-21 04:54:22.951 anonymous vpc-public-maven net.vpc.app:netbeans-launcher#1.2.0
-i-X 2019-08-21 04:54:05.196 anonymous vpc-public-maven net.vpc.app:netbeans-launcher#1.2.1
+i-X 2019-08-21 04:54:05.196 anonymous vpc-public-maven net.vpc.app:netbeans-launcher#1.2.2
 ```
 
 The first column here is a the artifact status that helps getting zipped information of the artifact. the 'I' stands for 'installed and default' whereas, 'i' is simply 'installed'. The 'X' stands for 'executable application', where 'x' is simply 'executable'. Roughly said, executable applications are executables aware of (or depends on) **nuts**, as they provide a special api that helps nuts to get more information and more features for the application. As an example, executable applications have special OnInstall and OnUninstall hooks called by nuts.
