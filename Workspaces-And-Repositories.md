@@ -1,3 +1,0 @@
-Workspaces
-Store Locations
-Repositories
